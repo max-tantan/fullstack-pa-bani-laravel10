@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplikasi manajemen posts — buat, edit, dan hapus post dengan mudah.">
+  <title>Posts Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>📝 Posts Management</header>
+  <div class="container">
+    <div class="toolbar">
+      <h2 id="toolbar-title">Semua Post</h2>
+      <button class="btn btn-primary" id="btnCreate">+ Tambah Post</button>
+    </div>
+
+    <div class="card" id="post-list"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <!-- Form Modal -->
+  <div class="modal-overlay" id="formModal">
+    <div class="modal">
+      <button class="modal-close" data-close="formModal">&times;</button>
+      <h3 id="form-title">Tambah Post</h3>
+      <form id="postForm" enctype="multipart/form-data">
+        <input type="hidden" id="postId">
+        <div class="form-group">
+          <label for="title">Judul</label>
+          <input type="text" id="title" required placeholder="Masukkan judul post" maxlength="255">
+        </div>
+        <div class="form-group">
+          <label for="content">Konten</label>
+          <textarea id="content" required placeholder="Masukkan konten post"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="image">Gambar</label>
+          <input type="file" id="image" accept="image/jpeg,image/png,image/jpg,image/gif,image/webp">
+          <img id="preview" class="preview-img" style="display:none" alt="Preview gambar">
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-warning" data-close="formModal">Batal</button>
+          <button type="submit" class="btn btn-success" id="submitBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal">
+      <button class="modal-close" data-close="detailModal">&times;</button>
+      <h3 id="detail-title">Detail Post</h3>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
